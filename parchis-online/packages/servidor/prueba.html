@@ -8,7 +8,20 @@
 <body>
     <h1>Prueba de conexión</h1>
     <script src="/socket.io/socket.io.js"></script>
-    <script> const socket = io() </script>
-    
+    <script>
+        const socket = io();
+
+        // 1. Escuchamos la respuesta del servidor
+        socket.on("salaCreada", (codigo) => {
+            console.log("Sala creada con código:", codigo);
+        });
+
+        // 2. Pedimos al servidor que cree una sala
+        socket.emit("crearSala", {
+            nombreJugador: "Oscar",
+            nombreSala: "Sala de prueba",
+            maxJugadores: 4,
+        });
+    </script>
 </body>
 </html>
